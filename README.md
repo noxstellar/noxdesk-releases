@@ -68,7 +68,7 @@ over SSH. Parts and setup: chapters 4 to 8 of the guide.
 - Passwords are typed from the caller's own secret store, never logged or returned.
 - Screenshots go only to the MCP client that asked for them. NoxDesk calls no service.
 
-## Status of 0.3.1
+## Status of 0.3.2
 
 | Where | State |
 |---|---|
