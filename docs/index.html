@@ -129,7 +129,7 @@ code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; ba
     </div>
     <div class="panel" data-os="linux">
       <div class="cmd"><button class="copy">Copy</button>curl -fsSL https://github.com/noxstellar/noxdesk-releases/releases/latest/download/install.sh | sh</div>
-      <p class="note">x86_64, ARM64 and ARMv7, any distribution (static build). Linux desktop control arrives with 0.3.1 (X11 sessions); until then use the NoxDesk Box for a Linux PC.</p>
+      <p class="note">x86_64, ARM64 and ARMv7, any distribution (static build). It drives X11 sessions: on a Wayland session, choose the "on Xorg" or "X11" session at login, or use the NoxDesk Box.</p>
     </div>
 
     <h3 style="margin-top:28px">Connect your AI agent</h3>
@@ -203,7 +203,7 @@ code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; ba
     <table class="status">
       <tr><th>Where</th><th>State</th><th>Notes</th></tr>
       <tr><td>Windows 10 and 11 (ARM64, x64)</td><td class="ok">In daily use</td><td>Installed with the one-line installer, operated by AI agents every day.</td></tr>
-      <tr><td>Linux desktops, X11 (x86_64, ARM64, ARMv7)</td><td class="pending">Next release (0.3.1)</td><td>0.3.0 installs on Linux and answers that the desktop is not supported yet. Wayland sessions come after X11.</td></tr>
+      <tr><td>Linux desktops, X11 (x86_64, ARM64, ARMv7)</td><td class="pending">New in 0.3.1</td><td>Tested on a virtual X11 display: screenshots, mouse, keyboard, Unicode typing, windows, clipboard. Wayland sessions are not driven yet.</td></tr>
       <tr><td>macOS (Apple silicon, Intel)</td><td class="pending">First live test pending</td><td>Built and tested in code; its first run on a real screen is next.</td></tr>
       <tr><td>NoxDesk Box (PiKVM)</td><td class="pending">New in 0.3.0</td><td>Tested against a simulated box; its first run on the hardware is next.</td></tr>
     </table>

@@ -1,7 +1,7 @@
 # NoxDesk
 
 Let any AI model operate a computer. NoxDesk is an MCP server: it takes screenshots, moves and clicks
-the mouse, drags, presses keys and shortcuts, and types text, on **Windows and macOS** (Linux desktops with 0.3.1). Or plug
+the mouse, drags, presses keys and shortcuts, and types text, on **Windows, macOS and Linux**. Or plug
 the **NoxDesk Box** into any PC and nothing has to be installed on that PC at all.
 
 NoxDesk is mechanical: it never talks to any AI model. Your agent's own model reads the screenshots
@@ -68,12 +68,12 @@ over SSH. Parts and setup: chapters 4 to 8 of the guide.
 - Passwords are typed from the caller's own secret store, never logged or returned.
 - Screenshots go only to the MCP client that asked for them. NoxDesk calls no service.
 
-## Status of 0.3.0
+## Status of 0.3.1
 
 | Where | State |
 |---|---|
 | Windows 10 and 11 (ARM64, x64) | In daily use. |
-| Linux desktops, X11 (x86_64, ARM64, ARMv7) | Next release (0.3.1). 0.3.0 installs and answers that the desktop is not supported yet. |
+| Linux desktops, X11 (x86_64, ARM64, ARMv7) | New in 0.3.1. Tested on a virtual X11 display. Wayland sessions are not driven yet. |
 | macOS (Apple silicon, Intel) | Built and tested in code; its first run on a real screen is next. |
 | NoxDesk Box | New. Tested against a simulated box; its first run on the hardware is next. |
 

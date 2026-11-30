@@ -13,7 +13,7 @@ NoxDesk is mechanical. It never talks to any AI model. Your agent asks for a scr
 | | Setup A: Direct | Setup B: Box |
 |---|---|---|
 | What it is | NoxDesk installed on the computer it controls | NoxDesk installed on a Raspberry Pi, which acts as a proxy for another PC |
-| Works with | Windows 10 and 11, macOS; Linux (X11) from 0.3.1 | Any PC with HDMI (or USB-C video) and USB |
+| Works with | Windows 10 and 11, macOS, Linux (X11 sessions) | Any PC with HDMI (or USB-C video) and USB |
 | Installed on the PC | NoxDesk and its desktop agent | Nothing |
 | Login screen and BIOS | No | Yes |
 | Windows, apps, clipboard | Yes (depending on the system) | Screen only |
@@ -69,8 +69,6 @@ curl -fsSL https://github.com/noxstellar/noxdesk-releases/releases/latest/downlo
 > **Important:** after each NoxDesk update, macOS may ask for the two permissions again, because the program changed. Switch them off and on again in the same place.
 
 ### Linux (x86_64, ARM64, ARMv7)
-
-> **Important:** control of a Linux desktop arrives with NoxDesk 0.3.1. Version 0.3.0 installs on Linux, and every tool answers in words that this desktop is not supported yet. The NoxDesk Box (Setup B) runs on Linux and works with 0.3.0.
 
 1. Open a terminal in your desktop session.
 2. Paste this line and press Enter:
