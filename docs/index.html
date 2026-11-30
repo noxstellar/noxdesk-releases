@@ -82,7 +82,7 @@ code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; ba
 <main>
 <div class="wrap hero">
   <h1>Let any AI model operate a computer.</h1>
-  <p>NoxDesk is an MCP server. It takes screenshots, moves and clicks the mouse, drags, presses shortcuts and types, on Windows, macOS and Linux. Or plug the NoxDesk Box into any PC and nothing has to be installed on it at all.</p>
+  <p>NoxDesk is an MCP server. It takes screenshots, sees all windows and apps, moves and clicks the mouse, drags, presses shortcuts and types, on Windows, macOS and Linux. Or plug the NoxDesk Box into any PC and nothing has to be installed on it at all. Use it with Claude Code, Codex, OpenClaw or any MCP client.</p>
   <div class="btns">
     <a class="btn primary" href="#install">Install NoxDesk</a>
     <a class="btn" href="https://github.com/noxstellar/noxdesk-releases/releases/latest/download/NoxDesk-Setup-Guide.pdf">Setup guide (PDF)</a>
@@ -96,11 +96,11 @@ code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; ba
     <div class="grid">
       <div class="card">
         <h3>Setup A: Direct</h3>
-        <p>NoxDesk on the Windows, macOS or Linux computer it controls. One command installs it; a small desktop agent starts with your login, so an AI agent reaches the desktop locally or over SSH.</p>
+        <p>NoxDesk on the Windows, macOS or Linux computer it controls. It sees every window and app, minimised ones included, and the pointer from the system itself. One command installs it; a small desktop agent starts with your login, so an AI agent reaches the desktop locally or over SSH.</p>
       </div>
       <div class="card">
         <h3>Setup B: the NoxDesk Box</h3>
-        <p>NoxDesk on a Raspberry Pi that acts as a proxy for any other PC: the PC sees a normal USB keyboard and mouse and sends its HDMI picture. Login screens and the BIOS included, nothing installed on the PC.</p>
+        <p>NoxDesk on a Raspberry Pi that acts as a proxy for any other PC: the PC sees a normal USB or Bluetooth keyboard and mouse and sends its HDMI picture. Login screens and the BIOS included, nothing installed on the PC; a sleeping PC is woken.</p>
       </div>
       <div class="card">
         <h3>Mechanical by design</h3>
@@ -137,6 +137,8 @@ code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; ba
     <table>
       <tr><th>Client</th><th>Setup</th></tr>
       <tr><td>Claude Code</td><td><code>claude mcp add --scope user noxdesk -- noxdesk serve</code></td></tr>
+      <tr><td>Codex</td><td><code>codex mcp add noxdesk -- noxdesk serve</code></td></tr>
+      <tr><td>OpenClaw</td><td><code>openclaw mcp add noxdesk --command noxdesk --arg serve</code></td></tr>
       <tr><td>Claude Desktop and other MCP clients</td><td>A stdio server whose command is <code>noxdesk</code> with the argument <code>serve</code></td></tr>
       <tr><td>Another machine, over SSH</td><td><code>ssh user@host noxdesk serve</code> as the server's command</td></tr>
     </table>
@@ -148,7 +150,7 @@ code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; ba
 <section id="box">
   <div class="wrap">
     <h2>Setup B: the NoxDesk Box</h2>
-    <p class="lead">For any PC: Windows, macOS or Linux, locked-down machines, login screens and the BIOS. The box is built from standard parts and runs PiKVM OS. NoxDesk drives it.</p>
+    <p class="lead">For any PC: Windows, macOS or Linux, locked-down machines, login screens and the BIOS. The box is built from standard parts and runs PiKVM OS. NoxDesk drives it over USB or Bluetooth, finds the pointer in the picture, opens the system's own window overview to see every window, and wakes a sleeping PC. Where NoxDesk may also be installed on the PC, the box gets the windows, apps and pointer straight from its operating system.</p>
     <div class="tablewrap">
     <table>
       <tr><th>Part</th><th>Why</th></tr>
@@ -202,10 +204,10 @@ code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; ba
     <div class="tablewrap">
     <table class="status">
       <tr><th>Where</th><th>State</th><th>Notes</th></tr>
-      <tr><td>Windows 10 and 11 (ARM64, x64)</td><td class="ok">In daily use</td><td>Installed with the one-line installer, operated by AI agents every day.</td></tr>
-      <tr><td>Linux desktops, X11 (x86_64, ARM64, ARMv7)</td><td class="pending">New in 0.3.1</td><td>Tested on a virtual X11 display: screenshots, mouse, keyboard, Unicode typing, windows, clipboard. Wayland sessions are not driven yet.</td></tr>
-      <tr><td>macOS (Apple silicon, Intel)</td><td class="pending">First live test pending</td><td>Built and tested in code; its first run on a real screen is next.</td></tr>
-      <tr><td>NoxDesk Box (PiKVM)</td><td class="pending">New in 0.3.0</td><td>Tested against a simulated box; its first run on the hardware is next.</td></tr>
+      <tr><td>Windows 10 and 11 (ARM64, x64)</td><td class="ok">In daily use</td><td>Operated by AI agents every day. New in 0.3.3: all windows, focusing a window and opening an app, whose first Windows run is next.</td></tr>
+      <tr><td>Linux desktops, X11 (x86_64, ARM64, ARMv7)</td><td class="pending">Tested on a virtual display</td><td>Screenshots, all windows and apps, mouse, keyboard, Unicode typing. Wayland sessions are not driven yet.</td></tr>
+      <tr><td>macOS (Apple silicon, Intel)</td><td class="pending">First live test pending</td><td>Built and tested in code, all windows and apps included; its first run on a real screen is next.</td></tr>
+      <tr><td>NoxDesk Box (PiKVM)</td><td class="pending">First hardware run pending</td><td>Tested against a simulated box: USB and Bluetooth, the pointer from the picture, the window overview, the PC companion, waking a sleeping PC.</td></tr>
     </table>
     </div>
   </div>

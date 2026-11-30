@@ -1,7 +1,7 @@
 # NoxDesk
 
 Let any AI model operate a computer. NoxDesk is an MCP server: it takes screenshots, moves and clicks
-the mouse, drags, presses keys and shortcuts, and types text, on **Windows, macOS and Linux**. Or plug
+the mouse, drags, presses keys and shortcuts, types text and sees every window and app, on **Windows, macOS and Linux**. Or plug
 the **NoxDesk Box** into any PC and nothing has to be installed on that PC at all.
 
 NoxDesk is mechanical: it never talks to any AI model. Your agent's own model reads the screenshots
@@ -30,10 +30,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://github.com/n
 curl -fsSL https://github.com/noxstellar/noxdesk-releases/releases/latest/download/install.sh | sh
 ```
 
-Then add it to your agent, for example Claude Code:
+Then add it to your agent: Claude Code, Codex, OpenClaw or any MCP client:
 
 ```sh
 claude mcp add --scope user noxdesk -- noxdesk serve
+codex mcp add noxdesk -- noxdesk serve
+openclaw mcp add noxdesk --command noxdesk --arg serve
 ```
 
 Every step, the NoxDesk Box, and what to do when something does not work: the
@@ -54,8 +56,9 @@ Each [release](https://github.com/noxstellar/noxdesk-releases/releases/latest) h
 
 ## The NoxDesk Box
 
-A Raspberry Pi 4 in a Geekworm KVM-A3 kit running PiKVM OS. The PC sees a normal USB keyboard and
-mouse; the box receives the PC's HDMI picture. It works on login screens and in the BIOS, with any
+A Raspberry Pi 4 in a Geekworm KVM-A3 kit running PiKVM OS. The PC sees a normal USB or Bluetooth keyboard
+and mouse; the box receives the PC's HDMI picture, finds the pointer in it, opens the system's window overview
+to see every window, and wakes a sleeping PC. It works on login screens and in the BIOS, with any
 operating system, and installs nothing on the PC. NoxDesk runs on the box and your agent reaches it
 over SSH. Parts and setup: chapters 4 to 8 of the guide.
 
@@ -68,14 +71,14 @@ over SSH. Parts and setup: chapters 4 to 8 of the guide.
 - Passwords are typed from the caller's own secret store, never logged or returned.
 - Screenshots go only to the MCP client that asked for them. NoxDesk calls no service.
 
-## Status of 0.3.2
+## Status of 0.3.3
 
 | Where | State |
 |---|---|
 | Windows 10 and 11 (ARM64, x64) | In daily use. |
 | Linux desktops, X11 (x86_64, ARM64, ARMv7) | New in 0.3.1. Tested on a virtual X11 display. Wayland sessions are not driven yet. |
 | macOS (Apple silicon, Intel) | Built and tested in code; its first run on a real screen is next. |
-| NoxDesk Box | New. Tested against a simulated box; its first run on the hardware is next. |
+| NoxDesk Box | Tested against a simulated box (USB and Bluetooth, pointer, overview, PC companion, wake); its first run on the hardware is next. |
 
 ## License
 

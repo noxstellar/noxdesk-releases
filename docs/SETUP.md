@@ -16,10 +16,10 @@ NoxDesk is mechanical. It never talks to any AI model. Your agent asks for a scr
 | Works with | Windows 10 and 11, macOS, Linux (X11 sessions) | Any PC with HDMI (or USB-C video) and USB |
 | Installed on the PC | NoxDesk and its desktop agent | Nothing |
 | Login screen and BIOS | No | Yes |
-| Windows, apps, clipboard | Yes (depending on the system) | Screen only |
+| All windows and apps | Yes: every window and app, also minimised ones and ones on other desktops | Screen only |
 | What you need | The computer | A Raspberry Pi 4 and a few parts (chapter 4) |
 
-Both give your agent the same tools: `screen_info`, `screenshot`, `mouse_move`, `cursor_position`, `click`, `drag`, `key`, `type`, `claim` and `release_desktop`.
+Both give your agent the same tools: `screen_info`, `screenshot`, `mouse_move`, `cursor_position`, `click`, `drag`, `key`, `type`, `claim`, `release_desktop`, `windows` and `apps`. On the computer itself, `windows` lists **all** its windows (also minimised ones and ones on other desktops) and `apps` lists the running apps and starts one; on the box they say that a box sees only the screen.
 
 ### Which one to choose
 
@@ -121,6 +121,26 @@ claude mcp add --scope user noxdesk -- noxdesk serve
 ```
 
 If `noxdesk` is not on your PATH, use the full path, for example `~/.local/bin/noxdesk` on macOS and Linux.
+
+### Codex
+
+```
+codex mcp add noxdesk -- noxdesk serve
+```
+
+Or in `~/.codex/config.toml`:
+
+```
+[mcp_servers.noxdesk]
+command = "noxdesk"
+args = ["serve"]
+```
+
+### OpenClaw
+
+```
+openclaw mcp add noxdesk --command noxdesk --arg serve
+```
 
 ### Claude Desktop and other MCP clients
 
@@ -276,6 +296,8 @@ NoxDesk runs on the box itself. In the box's terminal (its web page, Terminal), 
 curl -fsSL https://github.com/noxstellar/noxdesk-releases/releases/latest/download/install.sh | sh -s -- --box --target windows --keymap de
 ```
 
+Optional, all on the same line: `--hid bluetooth` (Bluetooth instead of the USB cable), `--desktop gnome|kde` (a Linux PC), `--companion 'ssh user@pc noxdesk serve --tools all'` (NoxDesk on the PC answers windows, apps and the pointer), `--wol-mac aa:bb:cc:dd:ee:ff` (the PC's network card, to wake it) and `--wake-seconds 30`. Each is the box's whole setting: running the installer again without it removes it.
+
 The installer:
 
 1. installs NoxDesk on the box;
@@ -301,20 +323,28 @@ cat ~/.ssh/id_ed25519.pub
 curl -fsSL https://github.com/noxstellar/noxdesk-releases/releases/latest/download/install.sh | sh -s -- --box --target windows --keymap de --ssh-key 'ssh-ed25519 AAAA... you@laptop'
 ```
 
-3. Add the box to Claude Code. Use your box's address:
+3. Add the box to your agent. Use your box's address:
 
 ```
 claude mcp add --scope user noxdesk-box -- ssh root@192.168.1.50 noxdesk serve
+codex mcp add noxdesk-box -- ssh root@192.168.1.50 noxdesk serve
+openclaw mcp add noxdesk-box --command ssh --arg root@192.168.1.50 --arg noxdesk --arg serve
 ```
 
-4. Other MCP clients: the command `ssh` with the arguments `root@192.168.1.50 noxdesk serve`.
+4. Any other MCP client: the command `ssh` with the arguments `root@192.168.1.50 noxdesk serve`.
 5. Ask your agent to take a screenshot. It sees the PC behind the box.
 
 ### What the box can and cannot do
 
-- It sees exactly what the PC shows on that HDMI output, and types and clicks as a USB keyboard and mouse. This works on login screens, in the BIOS and in any operating system.
-- It cannot see the PC's windows, apps or clipboard. The tools for those answer in words that a box sees only the screen.
-- It cannot read where the PC's pointer is. NoxDesk reports the last position it set.
+Nothing flows back from the PC's operating system: the picture only goes out and the keyboard and mouse only go in. So the box learns about the PC's pointer and windows in three honest ways, and every answer says which.
+
+- It sees exactly what the PC shows on that HDMI output, and types and clicks as a USB (or Bluetooth) keyboard and mouse. This works on login screens, in the BIOS and in any operating system.
+- **The pointer.** The PC draws its pointer into the picture, and NoxDesk looks for it there: an arrow or a hand wherever it clearly stands out, a text cursor only exactly where NoxDesk last put it (elsewhere it could be a letter). Found, the answer says "seen in the picture"; not found, it says "last set": the position NoxDesk itself set, which is where the pointer is unless someone moved the mouse by hand. It never claims to see what it did not find, and it never moves the pointer to look for it. With the companion (below) the pointer comes from the PC's operating system itself. Whether a given PC puts its pointer into the HDMI picture is proven at the first real run.
+- **All windows, with nothing installed on the PC.** The agent calls `windows` with the action `overview`: the box presses the system's own window overview (Windows: Win+Tab; macOS: Ctrl+Up for Mission Control; GNOME: the Super key; KDE: Meta+W) and returns that screenshot, with every window on it. Set `--desktop gnome` or `--desktop kde` for a Linux PC (the default is GNOME; other desktops have no known shortcut). The action `leave_overview` presses Escape. The shortcuts toggle: calling `overview` twice closes it. It is a keypress on the PC, so it is an action like a click: logged, with a screenshot first.
+- **The system's own list, when NoxDesk may be installed on the PC too (the companion).** If you can put NoxDesk on the PC, the box asks it: the windows with their titles, the apps, the frontmost app, the app under a point and the pointer, from the PC's operating system, placed onto the box's picture. Give the box the command that starts NoxDesk on the PC when the installer runs: `--companion 'ssh user@pc noxdesk serve --tools all'` (root on the box needs a key that lets it in, with no passphrase). The PC must show one display (with several, nothing says which one the box sees) and its shape must be the picture's. Input still goes through the box. While the box agent runs, it holds the PC's NoxDesk lock too, so no other agent drives that PC through NoxDesk. If the companion is down, the answers say so and the picture and the overview remain.
+- It cannot read or set the clipboard or read the UI tree; those tools answer in words that a box sees only the screen.
+- **A PC that sleeps or is off.** If the picture is dark, the box first tries to wake it, for at most 30 seconds (`--wake-seconds`, 0 never): a Shift key, a mouse nudge, Wake-on-LAN (`--wol-mac aa:bb:cc:dd:ee:ff` at install; the box sends it through kvmd), and, only if the box has the ATX board and it reports the PC off, one short press of the power button. Every attempt is written to the action log. If the PC stays dark, the agent is told what was tried.
+- **USB or Bluetooth.** `--hid bluetooth` makes the box a Bluetooth keyboard and mouse: on the PC, add the Bluetooth device "PiKVM HID" once (the box is visible while no PC is connected). The Bluetooth mouse is relative, so NoxDesk moves the pointer to a corner and steps exactly, then checks the picture where it can see the pointer. **Where the pointer cannot be seen, a move is exact only if the PC applies no pointer acceleration** (switch "enhance pointer precision" off on Windows).
 - One agent session uses the box at a time. Another session is told the box is busy until the first calls `release_desktop` or ends.
 - Typing uses the keymap the box was installed with (`--keymap`). It must match the PC's keyboard layout; a character the keymap has no key for is skipped by PiKVM.
 
