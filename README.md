@@ -1,25 +1,83 @@
 # NoxDesk
 
-Computer use for any AI model. NoxDesk is an MCP server that lets a model operate a computer: it takes screenshots,
-positions the cursor, clicks (left and right) and types characters or text. It runs on the machine it controls and
-speaks MCP over stdio, so the screenshots never leave that machine.
+Let any AI model operate a computer. NoxDesk is an MCP server: it takes screenshots, moves and clicks
+the mouse, drags, presses keys and shortcuts, and types text, on **Windows and macOS** (Linux desktops with 0.3.1). Or plug
+the **NoxDesk Box** into any PC and nothing has to be installed on that PC at all.
 
-The compiled binaries are distributed here. The source repository stays private.
+NoxDesk is mechanical: it never talks to any AI model. Your agent's own model reads the screenshots
+and decides what to do; NoxDesk carries it out.
 
-## Status
+**Website:** https://noxstellar.github.io/noxdesk-releases/ ·
+**Setup guide (PDF):** [NoxDesk-Setup-Guide.pdf](https://github.com/noxstellar/noxdesk-releases/releases/latest/download/NoxDesk-Setup-Guide.pdf) ·
+**Guide online:** [docs/SETUP.md](docs/SETUP.md)
 
-In development. No release has been published yet.
+The compiled programs are published here. The source repository is private.
 
-- macOS first, then Linux, then Windows.
-- One command-line program with no window: an MCP server for any MCP client.
+## Install
 
-## Safety, designed in from the first version
+No administrator rights and no account. The installer checks the download's SHA-256 against the
+release's `SHA256SUMS`, installs NoxDesk for your user and starts its desktop agent at login.
 
-- Every input action is logged before it happens.
-- A stop file halts all input at once.
+**Windows 10 and 11** (PowerShell):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://github.com/noxstellar/noxdesk-releases/releases/latest/download/install.ps1 | iex"
+```
+
+**macOS and Linux** (Terminal):
+
+```sh
+curl -fsSL https://github.com/noxstellar/noxdesk-releases/releases/latest/download/install.sh | sh
+```
+
+Then add it to your agent, for example Claude Code:
+
+```sh
+claude mcp add --scope user noxdesk -- noxdesk serve
+```
+
+Every step, the NoxDesk Box, and what to do when something does not work: the
+[setup guide](https://github.com/noxstellar/noxdesk-releases/releases/latest/download/NoxDesk-Setup-Guide.pdf).
+
+## Downloads
+
+Each [release](https://github.com/noxstellar/noxdesk-releases/releases/latest) holds:
+
+| File | For |
+|---|---|
+| `noxdesk-windows-x86_64.exe`, `noxdesk-windows-arm64.exe` | Windows 10 and 11 |
+| `noxdesk-macos-arm64`, `noxdesk-macos-x86_64` | macOS on Apple silicon, on Intel |
+| `noxdesk-linux-x86_64`, `noxdesk-linux-arm64`, `noxdesk-linux-armv7` | Linux, static builds for any distribution (ARM64 also runs on the NoxDesk Box) |
+| `install.ps1`, `install.sh` | the installers |
+| `SHA256SUMS` | the checksums the installers check |
+| `NoxDesk-Setup-Guide.pdf` | the setup guide |
+
+## The NoxDesk Box
+
+A Raspberry Pi 4 in a Geekworm KVM-A3 kit running PiKVM OS. The PC sees a normal USB keyboard and
+mouse; the box receives the PC's HDMI picture. It works on login screens and in the BIOS, with any
+operating system, and installs nothing on the PC. NoxDesk runs on the box and your agent reaches it
+over SSH. Parts and setup: chapters 4 to 8 of the guide.
+
+## Safety, designed in
+
+- Every input action is written to a local action log before it happens.
+- A stop file (`~/.noxdesk/STOP`) refuses every action while it exists.
+- One agent session holds the desktop at a time.
 - Text read from the screen is marked untrusted.
-- Passwords are typed only from the caller's own secret store, and are never logged or returned.
+- Passwords are typed from the caller's own secret store, never logged or returned.
+- Screenshots go only to the MCP client that asked for them. NoxDesk calls no service.
+
+## Status of 0.3.0
+
+| Where | State |
+|---|---|
+| Windows 10 and 11 (ARM64, x64) | In daily use. |
+| Linux desktops, X11 (x86_64, ARM64, ARMv7) | Next release (0.3.1). 0.3.0 installs and answers that the desktop is not supported yet. |
+| macOS (Apple silicon, Intel) | Built and tested in code; its first run on a real screen is next. |
+| NoxDesk Box | New. Tested against a simulated box; its first run on the hardware is next. |
 
 ## License
 
-See [LICENSE](LICENSE). The licence terms for the binaries are published here with the first release.
+See [LICENSE](LICENSE). All rights reserved; the licence terms are published with the first public
+release.

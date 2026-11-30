@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoxDesk</title>
+<meta name="description" content="NoxDesk lets any AI model operate a computer through MCP: screenshots, mouse and keyboard on Windows, macOS and Linux, or on any PC through the NoxDesk Box.">
+<style>
+:root {
+  --bg: #f7f8fb; --panel: #ffffff; --ink: #1d2330; --muted: #5c6370; --line: #dde1e8;
+  --accent: #3b5bdb; --accent-ink: #ffffff; --code: #eef1f6; --good: #2b8a3e; --warn: #b26a00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1218; --panel: #171b23; --ink: #e7eaf0; --muted: #9aa3b2; --line: #2a303b;
+    --accent: #7c95ff; --accent-ink: #0f1218; --code: #1f2430; --good: #69db7c; --warn: #ffc078;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1218; --panel: #171b23; --ink: #e7eaf0; --muted: #9aa3b2; --line: #2a303b;
+  --accent: #7c95ff; --accent-ink: #0f1218; --code: #1f2430; --good: #69db7c; --warn: #ffc078;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+header { border-bottom: 1px solid var(--line); background: var(--panel); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+.brand { font-weight: 700; font-size: 20px; letter-spacing: .2px; color: var(--ink); text-decoration: none; }
+nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
+nav a:hover { color: var(--ink); }
+.hero { padding: 72px 0 48px; }
+.hero h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -.5px; }
+.hero p { font-size: 19px; color: var(--muted); max-width: 720px; margin: 0 0 28px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 11px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--ink); background: var(--panel); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+section { padding: 44px 0; border-top: 1px solid var(--line); }
+section h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -.2px; }
+section .lead { color: var(--muted); margin: 0 0 24px; max-width: 760px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.card p { margin: 0; color: var(--muted); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.tab { border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 8px 14px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 15px; }
+.tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.panel { display: none; }
+.panel.on { display: block; }
+.cmd { position: relative; background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 14px 92px 14px 16px; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; white-space: pre; }
+.copy { position: absolute; top: 9px; right: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
+.note { color: var(--muted); font-size: 14.5px; margin: 10px 0 0; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 15px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+.tablewrap { overflow-x: auto; }
+ol.steps { padding-left: 20px; margin: 0; }
+ol.steps li { margin-bottom: 8px; }
+ol.steps code { word-break: break-all; }
+.status td:nth-child(2) { white-space: nowrap; font-weight: 600; }
+.ok { color: var(--good); } .pending { color: var(--warn); }
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code); padding: 1px 5px; border-radius: 4px; }
+@media (max-width: 640px) { nav a { margin-left: 12px; font-size: 14px; } nav a.hide-s { display: none; } .hero { padding: 48px 0 32px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">NoxDesk</a>
+    <nav>
+      <a href="#install">Install</a>
+      <a href="#box">Box</a>
+      <a href="#guide">Guide</a>
+      <a class="hide-s" href="#safety">Safety</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>Let any AI model operate a computer.</h1>
+  <p>NoxDesk is an MCP server. It takes screenshots, moves and clicks the mouse, drags, presses shortcuts and types, on Windows, macOS and Linux. Or plug the NoxDesk Box into any PC and nothing has to be installed on it at all.</p>
+  <div class="btns">
+    <a class="btn primary" href="#install">Install NoxDesk</a>
+    <a class="btn" href="https://github.com/noxstellar/noxdesk-releases/releases/latest/download/NoxDesk-Setup-Guide.pdf">Setup guide (PDF)</a>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Two ways to use it</h2>
+    <p class="lead">Both are the same NoxDesk tool for your AI agent, with the same tools and the same safety rules.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Setup A: Direct</h3>
+        <p>NoxDesk on the Windows, macOS or Linux computer it controls. One command installs it; a small desktop agent starts with your login, so an AI agent reaches the desktop locally or over SSH.</p>
+      </div>
+      <div class="card">
+        <h3>Setup B: the NoxDesk Box</h3>
+        <p>NoxDesk on a Raspberry Pi that acts as a proxy for any other PC: the PC sees a normal USB keyboard and mouse and sends its HDMI picture. Login screens and the BIOS included, nothing installed on the PC.</p>
+      </div>
+      <div class="card">
+        <h3>Mechanical by design</h3>
+        <p>NoxDesk never talks to any AI model. It delivers screenshots and carries out input. Your agent's own model decides what to do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Setup A: install</h2>
+    <p class="lead">No administrator rights and no account needed. The installer checks the download's SHA-256 against the release, installs NoxDesk for your user, and starts its desktop agent at login.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-os="windows">Windows</button>
+      <button class="tab" role="tab" data-os="macos">macOS</button>
+      <button class="tab" role="tab" data-os="linux">Linux</button>
+    </div>
+    <div class="panel" data-os="windows">
+      <div class="cmd"><button class="copy">Copy</button>powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://github.com/noxstellar/noxdesk-releases/releases/latest/download/install.ps1 | iex"</div>
+      <p class="note">Run it in PowerShell as the Windows user whose desktop will be operated. Windows 10 and 11, ARM64 and x64.</p>
+    </div>
+    <div class="panel" data-os="macos">
+      <div class="cmd"><button class="copy">Copy</button>curl -fsSL https://github.com/noxstellar/noxdesk-releases/releases/latest/download/install.sh | sh</div>
+      <p class="note">Apple silicon and Intel. After installing, allow <code>~/.local/bin/noxdesk</code> in System Settings &rsaquo; Privacy &amp; Security, under both Screen &amp; System Audio Recording and Accessibility.</p>
+    </div>
+    <div class="panel" data-os="linux">
+      <div class="cmd"><button class="copy">Copy</button>curl -fsSL https://github.com/noxstellar/noxdesk-releases/releases/latest/download/install.sh | sh</div>
+      <p class="note">x86_64, ARM64 and ARMv7, any distribution (static build). Linux desktop control arrives with 0.3.1 (X11 sessions); until then use the NoxDesk Box for a Linux PC.</p>
+    </div>
+
+    <h3 style="margin-top:28px">Connect your AI agent</h3>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Client</th><th>Setup</th></tr>
+      <tr><td>Claude Code</td><td><code>claude mcp add --scope user noxdesk -- noxdesk serve</code></td></tr>
+      <tr><td>Claude Desktop and other MCP clients</td><td>A stdio server whose command is <code>noxdesk</code> with the argument <code>serve</code></td></tr>
+      <tr><td>Another machine, over SSH</td><td><code>ssh user@host noxdesk serve</code> as the server's command</td></tr>
+    </table>
+    </div>
+    <p class="note">Direct downloads and checksums: <a href="https://github.com/noxstellar/noxdesk-releases/releases/latest">latest release</a>.</p>
+  </div>
+</section>
+
+<section id="box">
+  <div class="wrap">
+    <h2>Setup B: the NoxDesk Box</h2>
+    <p class="lead">For any PC: Windows, macOS or Linux, locked-down machines, login screens and the BIOS. The box is built from standard parts and runs PiKVM OS. NoxDesk drives it.</p>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Part</th><th>Why</th></tr>
+      <tr><td>Raspberry Pi 4 Model B (2, 4 or 8 GB)</td><td>The computer inside the box. The Raspberry Pi 5 is not supported by PiKVM.</td></tr>
+      <tr><td>Geekworm KVM-A3 kit</td><td>HDMI capture board, USB and power split board, case, fan and display</td></tr>
+      <tr><td>Official Raspberry Pi USB-C power supply, 5.1 V 3 A</td><td>Powers the box</td></tr>
+      <tr><td>microSD card, 32 GB or more, high endurance</td><td>The box's system</td></tr>
+      <tr><td>HDMI cable, or USB-C to HDMI cable for laptops</td><td>The PC's picture into the box</td></tr>
+    </table>
+    </div>
+    <h3 style="margin-top:28px">Setup in five steps</h3>
+    <ol class="steps">
+      <li>Assemble the KVM-A3 kit with the Raspberry Pi 4.</li>
+      <li>Flash PiKVM OS onto the microSD card, insert it, connect Ethernet and power.</li>
+      <li>Open the box in your browser, change both passwords, and connect it to the PC: HDMI from the PC, USB to the PC.</li>
+      <li>In the box's web terminal, install NoxDesk with one command: <code>curl -fsSL https://github.com/noxstellar/noxdesk-releases/releases/latest/download/install.sh | sh -s -- --box --target windows</code></li>
+      <li>Add the box to your AI agent: <code>ssh root@&lt;box&gt; noxdesk serve</code>. One agent session uses the box at a time.</li>
+    </ol>
+    <p class="note">Every step, with what to click and type: <a href="#guide">the setup guide</a>.</p>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <h2>Setup guide</h2>
+    <p class="lead">One document for everything: installing the software on Windows, macOS and Linux, building and setting up the NoxDesk Box, connecting an AI agent, and what to do when something does not work.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/noxstellar/noxdesk-releases/releases/latest/download/NoxDesk-Setup-Guide.pdf">Download the PDF</a>
+      <a class="btn" href="https://github.com/noxstellar/noxdesk-releases/blob/main/docs/SETUP.md">Read it online</a>
+    </div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap">
+    <h2>Safety, designed in</h2>
+    <div class="grid">
+      <div class="card"><h3>Logged first</h3><p>Every input action is written to a local action log before it happens.</p></div>
+      <div class="card"><h3>One stop file</h3><p>While the file <code>~/.noxdesk/STOP</code> exists, every action is refused.</p></div>
+      <div class="card"><h3>One session at a time</h3><p>Only one agent session holds the desktop; others wait or are told who holds it.</p></div>
+      <div class="card"><h3>Untrusted screen text</h3><p>Text read from the screen is marked as untrusted for the model.</p></div>
+      <div class="card"><h3>Secrets stay secret</h3><p>Passwords are typed from the caller's own secret store and are never logged or returned.</p></div>
+      <div class="card"><h3>Your screenshots</h3><p>Screenshots go only to the MCP client that asked for them. NoxDesk calls no service.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <h2>Status of this release</h2>
+    <div class="tablewrap">
+    <table class="status">
+      <tr><th>Where</th><th>State</th><th>Notes</th></tr>
+      <tr><td>Windows 10 and 11 (ARM64, x64)</td><td class="ok">In daily use</td><td>Installed with the one-line installer, operated by AI agents every day.</td></tr>
+      <tr><td>Linux desktops, X11 (x86_64, ARM64, ARMv7)</td><td class="pending">Next release (0.3.1)</td><td>0.3.0 installs on Linux and answers that the desktop is not supported yet. Wayland sessions come after X11.</td></tr>
+      <tr><td>macOS (Apple silicon, Intel)</td><td class="pending">First live test pending</td><td>Built and tested in code; its first run on a real screen is next.</td></tr>
+      <tr><td>NoxDesk Box (PiKVM)</td><td class="pending">New in 0.3.0</td><td>Tested against a simulated box; its first run on the hardware is next.</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    NoxDesk &middot; &copy; noxstellar. All rights reserved; the licence terms are published with the first public release. See <a href="https://github.com/noxstellar/noxdesk-releases/blob/main/LICENSE">LICENSE</a>.
+  </div>
+</footer>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.tab');
+  function show(os) {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.os === os ? 'true' : 'false'); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('on', p.dataset.os === os); });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.os); }); });
+  var ua = (navigator.userAgent || '').toLowerCase();
+  show(ua.indexOf('win') >= 0 ? 'windows' : (ua.indexOf('mac') >= 0 ? 'macos' : (ua.indexOf('linux') >= 0 ? 'linux' : 'windows')));
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.parentNode.textContent.replace(b.textContent, '').trim();
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+      try {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
