@@ -191,6 +191,7 @@ code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; ba
       <div class="card"><h3>Logged first</h3><p>Every input action is written to a local action log before it happens.</p></div>
       <div class="card"><h3>One stop file</h3><p>While the file <code>~/.noxdesk/STOP</code> exists, every action is refused.</p></div>
       <div class="card"><h3>One session at a time</h3><p>Only one agent session holds the desktop; others wait or are told who holds it.</p></div>
+      <div class="card"><h3>Pause and resume</h3><p><code>noxdesk pause</code> at the computer, or unplugging the box's USB, pauses the agent's session; it keeps the desktop and waits. <code>noxdesk resume</code>, or plugging in again (the agent asks you first), lets it go on, after a fresh look at the screen.</p></div>
       <div class="card"><h3>Untrusted screen text</h3><p>Text read from the screen is marked as untrusted for the model.</p></div>
       <div class="card"><h3>Secrets stay secret</h3><p>Passwords are typed from the caller's own secret store and are never logged or returned.</p></div>
       <div class="card"><h3>Your screenshots</h3><p>Screenshots go only to the MCP client that asked for them. NoxDesk calls no service.</p></div>

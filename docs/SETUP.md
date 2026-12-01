@@ -356,6 +356,17 @@ Nothing flows back from the PC's operating system: the picture only goes out and
 - Text read from the screen is marked as untrusted, so your agent does not follow instructions shown on a web page.
 - Passwords: an agent types a secret by its name. The value comes from the agent's own secret store and is never logged or returned.
 
+### Pause and resume
+
+You can stop an agent's work at any moment without losing it, and let it go on later.
+
+- **At the computer:** open a terminal and run `noxdesk pause`. Every action of every agent now waits; the agent's session keeps the desktop. Run `noxdesk resume` to let it go on. On a NoxDesk Box, run the same commands in the box's web terminal or over SSH.
+- **On a NoxDesk Box, by cable:** unplug the box's USB cable from the PC. The session that was working is paused. Plug it in again: the agent is told that its paused session can go on and asks you whether to continue. Yes: it continues. No: it lets go of the box.
+- **The agent itself** can pause (`pause`) and go on (`resume`).
+- **After every pause** the agent first takes a new screenshot and looks where things stand before it clicks or types: NoxDesk refuses its input until it has looked.
+- While paused, NoxDesk answers every call "busy". A client that waits while NoxDesk is busy, as an office platform does, simply waits through a pause; nothing fails.
+- One agent session uses a desktop or a box at a time: it holds it until it calls `release_desktop` or ends. Every other session is told "busy" meanwhile.
+
 ## Troubleshooting
 
 ### The software

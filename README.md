@@ -67,11 +67,13 @@ over SSH. Parts and setup: chapters 4 to 8 of the guide.
 - Every input action is written to a local action log before it happens.
 - A stop file (`~/.noxdesk/STOP`) refuses every action while it exists.
 - One agent session holds the desktop at a time.
+- Pause and resume: `noxdesk pause` at the computer, or unplugging the box's USB, pauses the agent's session; `noxdesk
+  resume`, or plugging in again (the agent asks you first), lets it go on after a fresh screenshot.
 - Text read from the screen is marked untrusted.
 - Passwords are typed from the caller's own secret store, never logged or returned.
 - Screenshots go only to the MCP client that asked for them. NoxDesk calls no service.
 
-## Status of 0.3.3
+## Status of 0.3.4
 
 | Where | State |
 |---|---|
